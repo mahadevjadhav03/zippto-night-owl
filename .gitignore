@@ -1,0 +1,4 @@
+*.csv
+cost_sheet.json
+.venv/
+__pycache__/
