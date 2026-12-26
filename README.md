@@ -9,6 +9,7 @@ India AI Open, Round 2 (Data Analyst, Gen AI). Analysis of 340k raw order rows, 
 | `02_questions.sql` | Queries for the 12 business questions |
 | `03_experiment.py` | Free-delivery experiment: randomisation check, effects, CIs, novelty |
 | `04_build_data.py` | Data-quality counts, hour-band economics, builds `data/orders_clean.parquet` |
+| `05_bonus.py` | Bonus: night users vs day orders, 4-week night demand forecast |
 | `app.py` | Streamlit dashboard (reads `data/orders_clean.parquet`) |
 | `REPORT.md` | Full report: answers, data quality, unit economics, experiment, CFO memo, AI judgment |
 

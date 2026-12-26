@@ -84,3 +84,20 @@ I used Claude to speed up the work: it wrote the first versions of the cleaning 
 1. The first version of the experiment script had a file path from the AI's own environment hard-coded in it. On my laptop it crashed with a FileNotFoundError. I caught it by running it myself, and it was fixed.
 2. A simple "drop duplicate rows" step finds only 1,133 duplicates. The real number is 3,702, because many copies differ only in timestamp format (UTC vs IST) or city spelling. The right order is to standardise time and city first, then de-duplicate by order_id.
 3. The cost sheet's margin formula leaves refunds out. I kept it that way for the 12 answers but show the effect of deducting refunds as a sensitivity (night margin -Rs 34.4 instead of -Rs 21.5), because the choice changes the numbers.
+
+## 7. Bonus analyses
+Code: `05_bonus.py`.
+
+**Do night users also order more during the day?** No evidence of it. I compared day orders per week before launch (weeks 1-8) and after (weeks 9-16) for 7,775 customers who ordered at night and 28,469 who did not (only customers active before launch). Night users: 0.498 to 0.473 per week. Others: 0.493 to 0.473. Difference-in-differences: -0.005 day orders per week, 95% CI -0.014 to +0.003, p=0.22. Night ordering is not adding day orders, and it is not taking them away either. Caveat: customers choose to order at night, so this is not an experiment; the before/after design only removes differences that were already there.
+
+**4-week night demand forecast (launch weeks 9-12).** Weekly night orders fell from 3,946 in week 1 and flattened at about 3,540-3,640 from week 4. The launch bump has faded, so I forecast the average of the last 4 weeks.
+
+| City | Forecast orders per week | Range of last 4 weeks |
+|---|---|---|
+| Bengaluru | 1,211 | 1,174 - 1,230 |
+| Mumbai | 1,104 | 1,062 - 1,137 |
+| Gurugram | 642 | 619 - 662 |
+| Hyderabad | 613 | 585 - 629 |
+| Total | 3,570 (14,280 over 4 weeks) | 3,538 - 3,637 |
+
+A straight-line trend gives a lower 3,358 per week, so the real number could be lower. A backtest (predicting week 8 from weeks 4-7) was off by 2.9% on average across cities. At this volume and -Rs 21.5 per order, the night business loses about Rs 77,000 per week. The forecast assumes no change in fees, stores or promotions; it is simple on purpose because there are only 8 weeks of data.
